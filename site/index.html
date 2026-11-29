@@ -34,9 +34,12 @@
       <button id="btn-mode" class="btn btn-ghost" type="button" aria-label="Niveau de détail">
         <span class="btn-mode-label" data-i18n="ui.modeSynthese">Synthèse</span>
       </button>
-      <button id="btn-lang" class="btn btn-ghost lang-btn" type="button" aria-label="Changer de langue">
-        <span class="lang-current">中文</span>
-      </button>
+      <select id="btn-lang" class="btn btn-ghost lang-select" aria-label="Changer de langue">
+        <option value="fr" selected>Français</option>
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
       <button id="btn-pitch" class="btn btn-gold" type="button" data-i18n="ui.pitch">Visite guidée · 3 min</button>
       <button id="btn-present" class="btn btn-ghost present-btn" type="button" data-i18n="ui.present">Présenter</button>
       <a id="btn-pdf" class="btn btn-ghost pdf-btn" href="dossier.html" target="_blank" rel="noopener" data-i18n="ui.pdf">Dossier PDF</a>

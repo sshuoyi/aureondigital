@@ -775,6 +775,28 @@ body.scrolled .site-header {
   letter-spacing: 0.08em;
 }
 .lang-current { display: inline-block; }
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 104px;
+  height: 38px;
+  padding: 0 27px 0 11px;
+  border: 1px solid var(--line-soft, rgba(246, 240, 228, .22));
+  border-radius: 2px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23C9A25E' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--text, #F6F0E4);
+  font-family: var(--ff-sans, "Avenir Next", sans-serif);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  line-height: 36px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.lang-select:hover, .lang-select:focus-visible { border-color: var(--gold, #C9A25E); color: var(--gold, #C9A25E); outline: none; }
+.lang-select option { background: #071C36; color: #F6F0E4; }
 .menu-btn { display: none; }
 .btn-mode-label { display: inline-block; }
 
@@ -5243,3 +5265,38 @@ a:not([class]) {
 a:not([class]):hover { color: var(--text); }
 .phone-controls { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
+
+/* language switch — visible header control */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding-inline-start: 9px;
+  border: 1px solid var(--line-gold-soft, rgba(201,162,94,.38));
+  background: rgba(201,162,94,.06);
+}
+.lang-globe { display: inline-flex; color: var(--gold, #C9A25E); flex: none; }
+.lang-label {
+  color: var(--gold, #C9A25E);
+  font-family: var(--ff-sans, "Avenir Next", sans-serif);
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lang-switch .lang-select {
+  border: 0;
+  border-inline-start: 1px solid var(--line-gold-soft, rgba(201,162,94,.28));
+  min-width: 94px;
+  height: 36px;
+  padding-inline: 9px 24px;
+  background-color: transparent;
+}
+.lang-switch .lang-select:hover,
+.lang-switch .lang-select:focus-visible { color: var(--gold-bright, #E4C88E); }
+@media (max-width: 760px) {
+  .lang-switch { height: 38px; padding-inline-start: 7px; gap: 4px; }
+  .lang-label { display: none; }
+  .lang-switch .lang-select { min-width: 86px; font-size: 10px; padding-inline: 6px 21px; }
+}

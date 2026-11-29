@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05121F">
   <title>Version cinématique — Plateforme de coopération · RIMU · RIMP · IA</title>
-  <meta name="description" content="Version cinématique en 8 scènes : deux pays, une plateforme, une architecture numérique souveraine et 4 scènes de modèle économique. FR / 中文.">
+  <meta name="description" content="Version cinématique en 8 scènes : deux pays, une plateforme, une architecture numérique souveraine et 4 scènes de modèle économique. FR / 中文 / English / العربية.">
   <meta property="og:title" content="Version cinématique — Plateforme de coopération · RIMU · RIMP · IA">
   <meta property="og:description" content="Deux pays. Une plateforme. Huit scènes pour comprendre l'architecture et le modèle économique sino-mauritaniens.">
   <meta property="og:type" content="website">
@@ -26,7 +26,12 @@
     </a>
     <div class="cinema-actions">
       <span id="cinema-scene-indicator" class="cinema-scene-indicator">00 / 06 · Ouverture</span>
-      <button id="cinema-lang" class="cbtn cbtn-small" type="button" aria-label="Changer de langue">中文</button>
+      <select id="cinema-lang" class="cbtn cbtn-small cinema-lang-select" aria-label="Changer de langue">
+        <option value="fr" selected>Français</option>
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
       <a class="cbtn cbtn-small cinema-pdf" href="dossier.html" target="_blank" rel="noopener">Dossier PDF</a>
       <a class="cbtn cbtn-gold cbtn-small" href="index.html">Site complet →</a>
     </div>
@@ -46,6 +51,7 @@
   </noscript>
 
   <script src="assets/js/icons.js"></script>
+  <script src="assets/js/cinema-i18n.js"></script>
   <script src="assets/js/cinema.js"></script>
 </body>
 </html>

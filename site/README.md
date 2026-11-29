@@ -22,8 +22,9 @@ python3 serve.py 4173
 
 - **9 章**：Hero / Pourquoi / Le système / RIMU / IA & Calcul / Flux / Trajectoire / Impact / Décision。
 - **真实双层阅读**：默认 Synthèse 只显示短结论 / 视觉 / 关键数字，长段落、手风琴全文、方法学说明隐藏；Header「Complet」恢复全部内容。
+- **四语切换**：顶部下拉菜单 **Français / 中文 / English / العربية**。FR 与 中文 为主站完整交互版；English 与标准阿拉伯语（RTL）提供完整 9 章语言版长页，并可切回主站。
 - **v3 视觉优先组件**：Système 三行装配总图（3 支柱 / 6 业务 / 4 层）、Pourquoi 图标 + 大数字卡、Décision 5 瓦片 + 5 风险仪表、IA 四层堆叠 + 3 用例卡、RIMU 信任图标徽章；图标为本地 AUREON 线性 SVG（icons.js），短文案为独立 short-copy.js（FR/ZH）。
-- **C · Cinematic 品牌版**：独立 `cinema.html`，8 个全屏场景（Ouverture / Constat / Architecture / **Le modèle vivant（4 个写实子场景）** / RIMU / Socle / 2031 / Décision），支持 FR/中文、进度轨、键盘翻页、顶部场景指示与 reduced-motion；入口在首页 Hero 的「Version cinématique / 沉浸版」。
+- **C · Cinematic 品牌版**：独立 `cinema.html`，8 个全屏场景（Ouverture / Constat / Architecture / **Le modèle vivant（4 个写实子场景）** / RIMU / Socle / 2031 / Décision），支持 FR / 中文 / English / العربية（阿语 RTL）、进度轨、键盘翻页、顶部场景指示与 reduced-motion；入口在首页 Hero 的「Version cinématique / 沉浸版」。
 - **Film & démo**：Hero 下方新增「La plateforme, en mouvement」：3 min 48 的影片（原生播放器、Range seek、全屏、声音）与 v0.app 交互式演示预览；影片/演示均用模态层打开，演示可跳转新标签页。
 - **模式入口**：`?tour=1` 启动 3 分钟 Mode Pitch；`?present=1` 演讲者模式；`?lite=1` 低带宽模式。
 - **业务抽屉**：点击支柱 / 六业务 / 四层 / 关系图节点 → 右侧抽屉（移动端底部 sheet），6 个 tab：Aperçu / Fonctionnement / Chiffres clés / Acteurs & flux / Feuille de route / Risques；URL 深链如 `#/business/projets`、`#/pillar/calcul`、`#/layer/middleware`；Esc / overlay / 浏览器返回关闭。
@@ -40,6 +41,8 @@ python3 serve.py 4173
 web/site/
 ├── index.html                 单页应用入口（9 章 + 抽屉 + Pitch + 方法学）
 ├── cinema.html                C · Cinematic 品牌版（8 个全屏场景）
+├── en.html / ar.html          English / العربية full language editions（9 chapters, RTL for Arabic）
+├── en-business.html / ar-business.html  English / العربية six-sector business details（drawer equivalent）
 ├── serve.py                   静态服务器 + HTTP Range（视频 seek）
 ├── dossier.html               A4 横向打印册（由 print-builder 生成）
 ├── dossier_FR.pdf / ZH.pdf    打印 PDF（如已生成）
@@ -50,12 +53,14 @@ web/site/
 │   ├── css/visual-first.css   v3 视觉优先组件 / 模式 / 动效 / 响应式（visual-builder）
 │   ├── css/v3-integration.css v3 集成层：残留长文裁剪 / 图标排版 / 动画速度（Lead）
 │   ├── css/cinema.css         C · 8 场景 / 进度轨 / 响应式 / 动效（Lead）
+│   ├── css/summary.css        EN / AR full language editions · RTL / 响应式（Lead）
 │   ├── css/media.css          影片 & 演示区块 / 模态层（Lead）
 │   ├── css/print.css          A4 打印版式（print-builder）
 │   ├── js/content.js          FR/ZH 全部文案（window.RIMU_CONTENT）
 │   ├── js/short-copy.js       v3 Synthèse 短文案层（FR/ZH 镜像，window.RIMU_SHORT）
 │   ├── js/icons.js            v3 AUREON 线性图标库（40 个，window.RIMU_ICON_PATHS）
-│   ├── js/cinema.js           C · 8 场景渲染 / 导航 / FR-ZH / 动效（Lead）
+│   ├── js/cinema.js           C · 8 场景渲染 / 导航 / 四语 / 动效（Lead）
+│   ├── js/cinema-i18n.js      C · English / العربية 语言包（Lead）
 │   ├── js/data.js             KPI/业务/关系/路线/风险数据（来自 spec/data-model.json）
 │   ├── js/viz.js              Hero canvas / 计数器 / 3 图 / 关系图 / 地图（window.RIMU_VIZ）
 │   ├── js/app.js              渲染 / i18n / 路由 / 抽屉 / Pitch / Presenter / 方法学
@@ -91,7 +96,7 @@ web/site/
 
 ## C · Cinematic（品牌发布版）
 
-- URL：cinema.html；8 个全屏场景，默认 FR，右上按钮切中文。
+- URL：cinema.html；8 个全屏场景，默认 FR；右上四语下拉，FR / 中文 / English / العربية 均在页面内切换。
 - 交互：右侧场景轨、顶部进度条、顶部场景指示、←/→ 与 PageUp/PageDown 翻页、滚轮/触控正常滚动；右上「Site complet」回主站。
 - 视觉：自定义双大陆网络 Hero、四堵点大数字、三行系统装配图、**Le modèle vivant：4 个写实子场景（Capital / Marchandises / Showroom / Paiements；4 段 8s 无声循环，自动 10s/页 + 4 tab + 暂停/重播）**、3 台手机、四层主权堆叠、2031 数字 + 西非 hub、5 项决策收束。
 - 素材：4 段 8 秒无声循环 assets/video/cinema/*.mp4（muted / loop）；4 张影片海报作 poster（assets/img/cinema/*.jpg）；Showroom 手机界面使用 RIMU Market 截图。

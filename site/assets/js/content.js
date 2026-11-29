@@ -175,7 +175,7 @@ window.RIMU_CONTENT = {
         chartRevenueTitle: "Composition des revenus 2031",
         winLabel: "Trois gagnants",
         mapLabel: "De point de transit à hub de services",
-        mapLead: "Les acheteurs ouest-africains s'arrêtent à Nouakchott pour voir, sélectionner et répartir les marchandises chinoises.",
+        mapLead: "Les acheteurs d'Afrique de l'Ouest et du Maghreb s'arrêtent à Nouakchott pour voir, sélectionner et répartir les marchandises chinoises.",
         transformationLabel: "Ce qui change"
       },
       decision: {
@@ -363,7 +363,7 @@ window.RIMU_CONTENT = {
       ],
       winLabel: "Trois gagnants",
       mapLabel: "De point de transit à hub de services et de distribution",
-      mapLead: "Les acheteurs ouest-africains réduisent leurs déplacements vers l'Asie en s'arrêtant à Nouakchott pour voir, sélectionner et répartir les marchandises chinoises.",
+      mapLead: "Les acheteurs d'Afrique de l'Ouest et du Maghreb réduisent leurs déplacements vers l'Asie en s'arrêtant à Nouakchott pour voir, sélectionner et répartir les marchandises chinoises.",
       transformationLabel: "Ce qui change",
       tabs: [
         {
@@ -814,7 +814,7 @@ window.RIMU_CONTENT = {
         chartRevenueTitle: "2031 年收入构成",
         winLabel: "三方共赢",
         mapLabel: "从过境点到服务与分拨枢纽",
-        mapLead: "西非买家在努瓦克肖特看货、选货并分拨中国商品，不必远赴亚洲。",
+        mapLead: "西非与马格里布买家在努瓦克肖特看货、选货并分拨中国商品，不必远赴亚洲。",
         transformationLabel: "改变了什么"
       },
       decision: {
@@ -1002,7 +1002,7 @@ window.RIMU_CONTENT = {
       ],
       winLabel: "三方共赢",
       mapLabel: "从过境点到服务与分拨枢纽",
-      mapLead: "西非买家不再远赴亚洲：在努瓦克肖特看货、选货并分拨中国商品。",
+      mapLead: "西非与马格里布买家不再远赴亚洲：在努瓦克肖特看货、选货并分拨中国商品。",
       transformationLabel: "改变了什么",
       tabs: [
         {

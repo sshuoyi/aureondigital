@@ -227,11 +227,12 @@
     if (mediaPoster) mediaPoster.setAttribute("aria-label", t("media.filmLabel", "Film de présentation"));
     var mediaDemo = $(".media-demo-card");
     if (mediaDemo) mediaDemo.setAttribute("aria-label", t("media.demoTitle", "Démo interactive"));
-    // language button shows the other language
-    var langBtn = $("#btn-lang .lang-current");
-    if (langBtn) langBtn.textContent = state.lang === "fr" ? "中文" : "FR";
-    var langBtnEl = $("#btn-lang");
-    if (langBtnEl) langBtnEl.setAttribute("aria-label", state.lang === "fr" ? "Changer de langue : chinois" : "切换语言：法语");
+    // four-language selector: FR/ZH are rendered here; EN/AR open the executive summaries.
+    var langSelect = $("#btn-lang");
+    if (langSelect) {
+      langSelect.value = state.lang;
+      langSelect.setAttribute("aria-label", state.lang === "fr" ? "Changer de langue" : "切换语言");
+    }
     var modeBtn = $("#btn-mode .btn-mode-label");
     if (modeBtn) modeBtn.textContent = state.mode === "synthese" ? t("ui.modeComplet", "Complet") : t("ui.modeSynthese", "Synthèse");
     $("#btn-mode").setAttribute("aria-label", t("ui.modeAria", "Niveau de détail"));
@@ -1401,7 +1402,12 @@
   // ---------- events ----------
   function setupEvents() {
     // language / mode / pitch / presenter / pdf / menu
-    $("#btn-lang").addEventListener("click", function () { setLang(state.lang === "fr" ? "zh" : "fr"); });
+    $("#btn-lang").addEventListener("change", function (e) {
+      var value = e.target.value;
+      if (value === "en") { window.location.href = "en.html"; return; }
+      if (value === "ar") { window.location.href = "ar.html"; return; }
+      setLang(value === "zh" ? "zh" : "fr");
+    });
     $("#btn-mode").addEventListener("click", toggleMode);
     $("#btn-pitch").addEventListener("click", startPitch);
     $("#btn-pitch-hero").addEventListener("click", startPitch);

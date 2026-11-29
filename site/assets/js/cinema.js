@@ -4,6 +4,11 @@
   var state = {
     lang: (function () {
       var migrationKey = "rimu-lang-default-fr-v1";
+      var requested = new URLSearchParams(location.search).get("lang");
+      if (["fr", "zh", "en", "ar"].indexOf(requested) >= 0) {
+        localStorage.setItem("cinema-lang", requested);
+        return requested;
+      }
       var stored = localStorage.getItem("cinema-lang");
       var main = localStorage.getItem("rimu-lang");
       if (!localStorage.getItem(migrationKey)) {
@@ -12,14 +17,15 @@
         localStorage.setItem("cinema-lang", "fr");
         return "fr";
       }
-      if (stored === "zh" || stored === "fr") return stored;
-      return main === "zh" ? "zh" : "fr";
+      if (["fr", "zh", "en", "ar"].indexOf(stored) >= 0) return stored;
+      if (["fr", "zh", "en", "ar"].indexOf(main) >= 0) return main;
+      return "fr";
     })(),
     active: 0,
     ready: false,
     modele: { index: 0, timer: null, paused: false, reduced: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches }
   };
-  if (state.lang !== "fr" && state.lang !== "zh") state.lang = "fr";
+  if (["fr", "zh", "en", "ar"].indexOf(state.lang) < 0) state.lang = "fr";
   var MODELE_VIDEOS = [
     "assets/video/cinema/capital.mp4",
     "assets/video/cinema/port.mp4",
@@ -458,6 +464,24 @@
     { icon: "diplomacy", fr: "Diplomatie et données", zh: "外交与数据", frS: "À clarifier", zhS: "待明确" }
   ];
 
+  (function mergeCinemaI18n() {
+    if (!window.CINEMA_I18N) return;
+    ["en", "ar"].forEach(function (lang) {
+      var pack = window.CINEMA_I18N[lang];
+      if (!pack) return;
+      if (pack.copy) COPY[lang] = pack.copy;
+      var a = pack.arrays || {};
+      if (a.problems) PROBLEMS.forEach(function (item, i) { if (a.problems[i]) item[lang] = a.problems[i]; });
+      if (a.pillars) PILLARS.forEach(function (item, i) { if (a.pillars[i]) { item[lang] = a.pillars[i].name; item[lang + "V"] = a.pillars[i].value; } });
+      if (a.businesses) BUSINESSES.forEach(function (item, i) { if (a.businesses[i]) { item[lang] = a.businesses[i].name; item[lang + "V"] = a.businesses[i].value; } });
+      if (a.layers) LAYERS.forEach(function (item, i) { if (a.layers[i]) { item[lang] = a.layers[i].name; item[lang + "K"] = a.layers[i].kw; } });
+      if (a.phones) PHONES.forEach(function (item, i) { if (a.phones[i]) { item[lang] = a.phones[i].caption; item[lang + "T"] = a.phones[i].sub; } });
+      if (a.impact) IMPACT.forEach(function (item, i) { if (a.impact[i]) { item[lang] = a.impact[i].value; item[lang + "L"] = a.impact[i].label; } });
+      if (a.hub) HUB.forEach(function (item, i) { if (a.hub[i]) item[lang] = a.hub[i].name; });
+      if (a.decisions) DECISIONS.forEach(function (item, i) { if (a.decisions[i]) { item[lang] = a.decisions[i].title; item[lang + "S"] = a.decisions[i].status; } });
+    });
+  })();
+
   function heroArt() {
     return '<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       '<defs>' +
@@ -537,10 +561,10 @@
   function systemeScene() {
     var c = COPY[state.lang].systeme;
     var pillars = PILLARS.map(function (p, i) {
-      return '<div class="arch-node anim" style="--d:' + (120 + i * 80) + 'ms"><span class="arch-icon">' + icon(p.icon) + '</span><span class="arch-name">' + esc(L(p)) + '</span><span class="arch-value">' + esc(state.lang === "fr" ? p.frV : p.zhV) + '</span></div>';
+      return '<div class="arch-node anim" style="--d:' + (120 + i * 80) + 'ms"><span class="arch-icon">' + icon(p.icon) + '</span><span class="arch-name">' + esc(L(p)) + '</span><span class="arch-value">' + esc(p[state.lang + "V"] || p.frV) + '</span></div>';
     }).join("");
     var businesses = BUSINESSES.map(function (b, i) {
-      return '<div class="arch-node anim" style="--d:' + (280 + i * 55) + 'ms"><span class="arch-icon">' + icon(b.icon) + '</span><span class="arch-name">' + esc(L(b)) + '</span><span class="arch-value">' + esc(state.lang === "fr" ? b.frV : b.zhV) + '</span></div>';
+      return '<div class="arch-node anim" style="--d:' + (280 + i * 55) + 'ms"><span class="arch-icon">' + icon(b.icon) + '</span><span class="arch-name">' + esc(L(b)) + '</span><span class="arch-value">' + esc(b[state.lang + "V"] || b.frV) + '</span></div>';
     }).join("");
     var layers = LAYERS.map(function (l, i) {
       return '<div class="arch-node anim" style="--d:' + (520 + i * 55) + 'ms"><span class="arch-icon">' + icon(l.icon) + '</span><span class="arch-name">' + esc(L(l)) + '</span></div>';
@@ -658,8 +682,8 @@
   function rimuScene() {
     var c = COPY[state.lang].rimu;
     var phones = PHONES.map(function (ph, i) {
-      var cap = state.lang === "fr" ? ph.fr : ph.zh;
-      var sub = state.lang === "fr" ? ph.frT : ph.zhT;
+      var cap = ph[state.lang] || ph.fr;
+      var sub = ph[state.lang + "T"] || ph.frT;
       return '<figure class="phone-card anim" style="--d:' + (180 + i * 100) + 'ms"><img src="' + ph.src + '" alt="' + esc(cap + " — " + sub) + '" loading="lazy" width="828" height="1634"><figcaption class="phone-cap"><b>' + esc(cap) + '</b><span>' + esc(sub) + '</span></figcaption></figure>';
     }).join("");
     var facts = c.facts.map(function (f) {
@@ -676,7 +700,7 @@
   function iaScene() {
     var c = COPY[state.lang].ia;
     var layers = LAYERS.map(function (l, i) {
-      return '<div class="stack-layer anim" style="--i:' + i + ';--d:' + (120 + i * 80) + 'ms"><span class="stack-icon">' + icon(l.icon) + '</span><span class="stack-name">' + esc(L(l)) + '</span><span class="stack-kw">' + esc(state.lang === "fr" ? l.frK : l.zhK) + '</span></div>';
+      return '<div class="stack-layer anim" style="--i:' + i + ';--d:' + (120 + i * 80) + 'ms"><span class="stack-icon">' + icon(l.icon) + '</span><span class="stack-name">' + esc(L(l)) + '</span><span class="stack-kw">' + esc(l[state.lang + "K"] || l.frK) + '</span></div>';
     }).join("");
     var phases = c.phases.map(function (p) {
       return '<div class="phase-item anim"><span class="phase-year">' + esc(p.year) + '</span><span class="phase-name">' + esc(p.name) + '</span><span class="phase-fig">' + esc(p.fig) + '</span></div>';
@@ -714,7 +738,7 @@
   function impactScene() {
     var c = COPY[state.lang].impact;
     var stats = IMPACT.map(function (s, i) {
-      return '<div class="impact-stat anim" style="--d:' + (120 + i * 80) + 'ms"><span class="impact-value">' + esc(state.lang === "fr" ? s.fr : s.zh) + '</span><span class="impact-label">' + esc(state.lang === "fr" ? s.frL : s.zhL) + '</span></div>';
+      return '<div class="impact-stat anim" style="--d:' + (120 + i * 80) + 'ms"><span class="impact-value">' + esc(s[state.lang] || s.fr) + '</span><span class="impact-label">' + esc(s[state.lang + "L"] || s.frL) + '</span></div>';
     }).join("");
     return '<section class="scene" id="scene-6" data-scene="6" data-tone="dark">' +
       '<div class="scene-inner">' + sceneHead(c) +
@@ -730,7 +754,7 @@
   function decisionScene() {
     var c = COPY[state.lang].decision;
     var choices = DECISIONS.map(function (d, i) {
-      return '<div class="choice anim" style="--d:' + (120 + i * 80) + 'ms"><span class="choice-no">0' + (i + 1) + '</span><span class="choice-icon">' + icon(d.icon) + '</span><span class="choice-title">' + esc(L(d)) + '</span><span class="choice-status">' + esc(state.lang === "fr" ? d.frS : d.zhS) + '</span></div>';
+      return '<div class="choice anim" style="--d:' + (120 + i * 80) + 'ms"><span class="choice-no">0' + (i + 1) + '</span><span class="choice-icon">' + icon(d.icon) + '</span><span class="choice-title">' + esc(L(d)) + '</span><span class="choice-status">' + esc(d[state.lang + "S"] || d.frS) + '</span></div>';
     }).join("");
     return '<section class="scene" id="scene-7" data-scene="7" data-tone="dark">' +
       '<div class="scene-inner">' + sceneHead(c) +
@@ -745,18 +769,41 @@
 
   function render() {
     document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
     document.documentElement.setAttribute("data-lang", state.lang);
     document.body.setAttribute("data-lang", state.lang);
-    document.title = state.lang === "fr"
-      ? "Version cinématique — Plateforme de coopération · RIMU · RIMP · IA"
-      : "沉浸版 — 中毛数字合作平台 · RIMU · RIMP · IA";
-    var langButton = $("#cinema-lang");
-    if (langButton) langButton.setAttribute("aria-label", state.lang === "fr" ? "Passer en chinois" : "切换到法语");
+    var titles = {
+      fr: "Version cinématique — Plateforme de coopération · RIMU · RIMP · IA",
+      zh: "沉浸版 — 中毛数字合作平台 · RIMU · RIMP · IA",
+      en: "Cinematic edition — China–Mauritania Digital Cooperation Platform · RIMU · RIMP · AI",
+      ar: "النسخة السينمائية — منصة التعاون الرقمي الصيني–الموريتاني · RIMU · RIMP · الذكاء الاصطناعي"
+    };
+    document.title = titles[state.lang] || titles.fr;
+    var langSelect = $("#cinema-lang");
+    if (langSelect) {
+      langSelect.value = state.lang;
+      langSelect.setAttribute("aria-label", state.lang === "fr" ? "Changer de langue" : "切换语言");
+    }
+    var brandNames = {
+      fr: "Plateforme de coopération",
+      zh: "中毛数字合作平台",
+      en: "China–Mauritania Digital Cooperation Platform",
+      ar: "منصة التعاون الرقمي الصيني–الموريتاني"
+    };
+    var brandSubs = { fr: "RIMU · RIMP · IA", zh: "RIMU · RIMP · IA", en: "RIMU · RIMP · AI", ar: "RIMU · RIMP · الذكاء الاصطناعي" };
+    var brandName = $(".cinema-brand-name");
+    var brandSub = $(".cinema-brand-sub");
+    if (brandName) brandName.textContent = brandNames[state.lang] || brandNames.fr;
+    if (brandSub) brandSub.textContent = brandSubs[state.lang] || brandSubs.fr;
+    var pdfLink = $(".cinema-pdf");
+    var siteLink = $(".cinema-actions .cbtn-gold");
+    var ui = COPY[state.lang].ui;
+    if (pdfLink) pdfLink.textContent = ui.pdf;
+    if (siteLink) siteLink.textContent = ui.site + " →";
     var scroll = $("#cinema-scroll");
     if (!scroll) return;
     scroll.innerHTML = heroScene() + constatScene() + systemeScene() + modeleScene() + rimuScene() + iaScene() + impactScene() + decisionScene();
-    var langBtn = $("#cinema-lang");
-    if (langBtn) langBtn.textContent = state.lang === "fr" ? "中文" : "FR";
+
     buildRail();
     setupScenes();
     updateCounter();
@@ -788,9 +835,11 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
       document.addEventListener("keydown", onKey);
-      var langBtn = $("#cinema-lang");
-      if (langBtn) langBtn.addEventListener("click", function () {
-        state.lang = state.lang === "fr" ? "zh" : "fr";
+      var langSelect = $("#cinema-lang");
+      if (langSelect) langSelect.addEventListener("change", function (e) {
+        var value = e.target.value;
+        if (["fr", "zh", "en", "ar"].indexOf(value) < 0) return;
+        state.lang = value;
         localStorage.setItem("cinema-lang", state.lang);
         localStorage.setItem("rimu-lang", state.lang);
         var current = state.active;

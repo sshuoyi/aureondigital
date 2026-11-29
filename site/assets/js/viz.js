@@ -1936,6 +1936,8 @@
   /* Carte Afrique de l'Ouest                                            */
   /* ------------------------------------------------------------------ */
   var MAP_SHAPES = {
+    "r.maroc": "M46 50 L88 32 L112 50 L106 70 L70 78 L44 64 Z",
+    "r.algerie": "M124 24 L236 18 L270 40 L254 62 L178 68 L132 56 Z",
     "r.nouakchott": "M138 82 L330 66 L430 118 L432 188 L372 214 L300 230 L226 224 L168 190 L142 138 Z",
     "r.senegal": "M191 240 L246 236 L252 258 L238 280 L203 284 L188 264 Z",
     "r.gambie": "M194 292 L236 288 L238 298 L198 304 Z",
@@ -1944,6 +1946,8 @@
     "r.cote-ivoire": "M454 346 L540 336 L568 396 L548 452 L482 462 L450 414 Z"
   };
   var MAP_CENTERS = {
+    "r.maroc": { x: 82, y: 58, ctrl: [148, 118], label: "below" },
+    "r.algerie": { x: 206, y: 40, ctrl: [236, 108], label: "below" },
     "r.senegal": { x: 215, y: 265, ctrl: [204, 208], label: "below" },
     "r.gambie": { x: 200, y: 300, ctrl: [196, 234], label: "below" },
     "r.mali": { x: 420, y: 240, ctrl: [330, 172], label: "above" },
@@ -2041,7 +2045,7 @@
     var noteHTML = '<text class="viz-map-note" x="' + (W - 8) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(L("Schéma indicatif — non à l'échelle", "示意图——非比例")) + "</text>";
 
     var svg = '<svg class="viz-svg viz-map" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="' +
-      esc(L("Carte schématique : Nouakchott et cinq destinations ouest-africaines", "西非节点-路线示意图：努瓦克肖特与五个目的地")) + '">' +
+      esc(L("Carte schématique : Nouakchott, cinq destinations ouest-africaines et deux relais maghrébins", "西非节点-路线示意图：努瓦克肖特、五个西非目的地与两个马格里布节点")) + '">' +
       '<g class="viz-map-shapes">' + shapes + coast + "</g>" +
       '<g class="viz-map-routes">' + routesHTML + "</g>" +
       '<g class="viz-map-particles" aria-hidden="true">' + particlesHTML + "</g>" +

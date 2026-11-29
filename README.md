@@ -8,11 +8,13 @@
 
 | 入口 | 内容 | 运行/说明 |
 |---|---|---|
-| [`site/index.html`](site/index.html) | 9 章动态单页：业务抽屉、关系图/流故事、RIMU 手机演示、2031 数据、Mode Pitch、演讲者模式、方法学、FR/ZH | `cd web/site && python3 -m http.server 4173` → http://127.0.0.1:4173/ |
+| [`site/index.html`](site/index.html) | 9 章动态单页：业务抽屉、关系图/流故事、RIMU 手机演示、2031 数据、Mode Pitch、演讲者模式、方法学；四语下拉 FR/中文/English/العربية（英/阿为完整 9 章语言版） | `cd web/site && python3 -m http.server 4173` → http://127.0.0.1:4173/ |
 | [`site/dossier.html`](site/dossier.html) | A4 横向 18 页方案册：9 章摘要 + 6 张业务单页 + 决策摘要；`?lang=zh` 中文 | 浏览器打印 / `Imprimer / PDF` |
 | [`site/dossier_FR.pdf`](site/dossier_FR.pdf) · [`site/dossier_ZH.pdf`](site/dossier_ZH.pdf) | 已生成 PDF：18 页 A4 横向，FR 1.19 MB / ZH 3.85 MB | 会议材料，含二维码 |
 | [`site/README.md`](site/README.md) | 站点结构、功能、数据口径、已知占位、维护说明 | 交付文档 |
-| [site/cinema.html](site/cinema.html) | **C · Cinematic 品牌版**：8 个全屏场景（Ouverture / Constat / Architecture / **Le modèle vivant：4 个写实子场景** / RIMU / Socle / 2031 / Décision），FR/ZH，进度轨 + 键盘翻页；入口在首页 Hero「Version cinématique」 | 同一静态服务器：http://127.0.0.1:4173/cinema.html |
+| [site/cinema.html](site/cinema.html) | **C · Cinematic 品牌版**：8 个全屏场景（Ouverture / Constat / Architecture / **Le modèle vivant：4 个写实子场景** / RIMU / Socle / 2031 / Décision），FR / 中文 / English / العربية 四语完整；进度轨 + 键盘翻页；入口在首页 Hero「Version cinématique」 | 同一静态服务器：http://127.0.0.1:4173/cinema.html |
+| [site/en.html](site/en.html) · [site/ar.html](site/ar.html) | English / العربية full language editions（9 chapters, RTL Arabic; no interactive drawers） |
+| [site/en-business.html](site/en-business.html) · [site/ar-business.html](site/ar-business.html) | Six-sector business details in English / العربية（accordion equivalent of the drawers） | http://127.0.0.1:4173/en.html · http://127.0.0.1:4173/ar.html |
 | [Film & démo](site/screenshots/media-strip.png) | **主站新增**：3 min 48 介绍影片（Range seek 模态播放器）+ v0.app 系统演示预览/外链 | 同站：http://127.0.0.1:4173/（用 `python3 serve.py 4173` 启动以支持视频拖动） |
 | 截图 | [Hero](site/screenshots/final-hero.png) · [RIMU 手机轮播](site/screenshots/final-ch-rimu-full.png) · [业务抽屉](site/screenshots/final-drawer.png) · [关系图](site/screenshots/final-ch-flux.png) · [2031 数据](site/screenshots/final-ch-impact.png) · [移动端](site/screenshots/final-mobile-hero.png) · [PDF 内页](site/screenshots/dossier/p03.png) | 验收/分享 |
 
@@ -42,9 +44,15 @@
 
 ## 实施状态
 - **已交付 5 周完整体验版**（静态站点 + 18 页 PDF），见上方「已实现的网站」。
-- **C · Cinematic 已交付**：独立 cinema.html（8 场景，含 Le modèle vivant 4 个写实子场景，使用 4 段 8 秒无声循环 / FR-ZH / 动效 / 响应式），主站 Hero 提供入口；完整信息仍在主站与打印册。
+- **C · Cinematic 已交付**：独立 cinema.html（8 场景，含 Le modèle vivant 4 个写实子场景，使用 4 段 8 秒无声循环 / FR / 中文 / English / العربية 四语 / 动效 / 响应式），主站 Hero 提供入口；完整信息仍在主站与打印册。
 - **Film & démo 已整合进主站**：Hero 下方 Film & Démo 区块，影片 3 min 48 + v0.app 演示；本地用 serve.py 以支持 HTTP Range 视频拖动。
-- 后续迭代建议：真实域名/邮箱/二维码替换、母语法语终审、客户授权照片、可选阿语 RTL（第二期）。
+- 后续迭代建议：真实域名/邮箱/二维码替换、母语法语终审、客户授权照片；英文/阿语已完成 9 章语言版长页，主站业务抽屉仍为 FR/中文，若需抽屉逐项四语可继续扩展。
+
+## 四语术语与翻译审校
+
+- [Glossaire officiel FR / 中文 / EN / AR](TERMINOLOGY_FR_ZH_EN_AR.md)
+- [Rapport de revue des traductions](TRANSLATION_REVIEW_REPORT.md)
+- [Script de contrôle i18n](tools/check_i18n.py) — 运行：python3 web/tools/check_i18n.py
 
 ## 版权与素材
 - 视觉沿用 AUREON 品牌（深海军蓝 #071C36 / #0B1F3A、香槟金 #C9A25E、象牙白 #F6F0E4；Didot / Avenir Next 气质）。
